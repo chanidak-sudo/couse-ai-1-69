@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แผนการเรียน — 306-32-06 AI for Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF6; --ink:#18223B; --ink-soft:#4A5570; --line:#E7E2D6;
+    --teal:#0E8C7B; --teal-deep:#0A6457; --teal-soft:#E2F1ED;
+    --amber:#C9821E; --amber-soft:#FBF0DA;
+    --coral:#C8463A; --coral-soft:#FBE7E2;
+    --violet:#6B4EBD; --violet-soft:#EEE9FA;
+    --display:'Anuphan',sans-serif; --body:'IBM Plex Sans Thai',sans-serif; --mono:'IBM Plex Mono','IBM Plex Sans Thai',monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.7;padding:0 0 70px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+
+  /* ---------- nav ---------- */
+  .topnav{position:sticky;top:0;z-index:40;background:rgba(251,250,246,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .topnav-in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .topnav b{font-family:var(--display);font-size:14px;margin-right:auto;white-space:nowrap}
+  .topnav a{font-size:12.5px;font-weight:500;color:var(--ink-soft);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .topnav a:hover{background:var(--teal-soft);color:var(--teal-deep)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 28px;border-bottom:2px solid var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep);font-weight:600;margin:0 0 10px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,4.2vw,2.35rem);margin:0 0 10px;line-height:1.22}
+  .sub{color:var(--ink-soft);margin:0;font-size:1rem;max-width:66ch}
+  .hero-facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px}
+  .fact b{display:block;font-family:var(--mono);font-size:13px;color:var(--ink)}
+  .fact span{font-size:11.5px;color:var(--ink-soft)}
+  .week-badge{margin-top:20px;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px 9px 9px;font-size:13.5px}
+  .week-badge .dot{width:30px;height:30px;border-radius:999px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;flex:none}
+
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  .sec-head{margin-bottom:22px}
+  .sec-eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);font-weight:600;margin:0 0 6px}
+  .sec-title{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.6vw,1.6rem);margin:0 0 8px}
+  .sec-desc{color:var(--ink-soft);font-size:.95rem;max-width:70ch;margin:0}
+
+  /* ---------- CLO cards ---------- */
+  .clo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .clo-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .clo-num{font-family:var(--mono);font-size:12px;color:var(--teal-deep);font-weight:700;margin-bottom:8px}
+  .clo-text{font-size:13.5px;line-height:1.6;margin:0 0 12px}
+  .clo-meta{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--violet-soft);color:var(--violet)}
+  .tag.plo{background:var(--amber-soft);color:var(--amber)}
+
+  /* ---------- weekly rail ---------- */
+  .rail-scroll{overflow-x:auto;padding-bottom:14px;margin:0 -20px;padding-left:20px;padding-right:20px}
+  .rail{display:flex;gap:6px;position:relative;min-width:max-content}
+  .rail::before{content:'';position:absolute;top:19px;left:0;right:0;height:2px;background:var(--line);z-index:0}
+  .stop{position:relative;z-index:1;flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;background:none;border:none;padding:0;font-family:var(--body)}
+  .stop .circ{width:38px;height:38px;border-radius:999px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink-soft);transition:.15s}
+  .stop .lbl{font-size:10px;color:var(--ink-soft);text-align:center;line-height:1.3;max-width:64px}
+  .stop:hover .circ{border-color:var(--teal)}
+  .stop.exam .circ{background:var(--coral-soft);border-color:var(--coral);color:var(--coral)}
+  .stop.on .circ{background:var(--ink);border-color:var(--ink);color:#fff}
+  .stop.today .circ{box-shadow:0 0 0 4px var(--teal-soft)}
+  .stop.today .lbl{color:var(--teal-deep);font-weight:600}
+
+  .detail{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+  .detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .detail-week{font-family:var(--mono);font-size:12px;color:var(--teal-deep);font-weight:700;margin:0 0 4px}
+  .detail-title{font-family:var(--display);font-weight:700;font-size:1.2rem;margin:0}
+  .detail-clo{font-family:var(--mono);font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--violet-soft);color:var(--violet);white-space:nowrap}
+  .detail-llo{font-size:13.5px;color:var(--ink-soft);margin:0 0 16px;padding:10px 14px;background:var(--teal-soft);border-radius:10px}
+  .detail-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .detail-block h4{font-family:var(--display);font-size:13px;margin:0 0 8px;color:var(--ink)}
+  .detail-block ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+  .detail-foot{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .material-link{font-size:12.5px;font-weight:600;color:var(--teal-deep);text-decoration:none;border:1px solid var(--teal);border-radius:8px;padding:7px 13px;display:inline-flex;align-items:center;gap:6px}
+  .material-link:hover{background:var(--teal-soft)}
+  .exam-note{font-size:13.5px;color:var(--coral);background:var(--coral-soft);border-radius:10px;padding:12px 14px}
+  .project-callout{margin-top:16px;background:var(--amber-soft);border:1px solid #E9D2A4;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6}
+  .project-callout b{color:var(--amber)}
+
+  /* ---------- grading ---------- */
+  .grading-wrap{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center}
+  .donut{width:220px;height:220px;border-radius:999px;position:relative;flex:none}
+  .donut-hole{position:absolute;inset:34px;background:var(--paper);border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .donut-hole b{font-family:var(--display);font-size:1.6rem}
+  .donut-hole span{font-size:11px;color:var(--ink-soft)}
+  .grade-list{display:flex;flex-direction:column;gap:2px}
+  .grade-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+  .grade-row:hover{background:#fff;border-color:var(--line)}
+  .grade-row .swatch{width:12px;height:12px;border-radius:3px;flex:none}
+  .grade-row .glabel{flex:1;font-size:13.5px;font-weight:500}
+  .grade-row .gpct{font-family:var(--mono);font-weight:700;font-size:13px}
+  .grade-detail{font-size:12.5px;color:var(--ink-soft);padding:0 4px 10px 28px;display:none}
+  .grade-row.open + .grade-detail{display:block}
+
+  /* ---------- scale ---------- */
+  .scale-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+  .scale-cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 6px;text-align:center}
+  .scale-cell .g{font-family:var(--display);font-weight:700;font-size:1.1rem}
+  .scale-cell .r{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:2px}
+  .scale-cell.a{border-color:var(--teal);background:var(--teal-soft)}
+
+  /* ---------- misc ---------- */
+  .note-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+  .note-card b{color:var(--ink)}
+  .learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .learn-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .learn-card h4{font-family:var(--display);font-size:13.5px;margin:0 0 8px}
+  .learn-card p{font-size:13px;color:var(--ink-soft);margin:0 0 8px}
+  .learn-card a{font-size:12.5px;color:var(--teal-deep);font-weight:600;text-decoration:none;border-bottom:1px solid var(--teal)}
+
+  footer{padding:36px 0 0;font-size:12.5px;color:var(--ink-soft)}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media(max-width:760px){
+    .clo-grid{grid-template-columns:1fr}
+    .detail-cols{grid-template-columns:1fr}
+    .grading-wrap{grid-template-columns:1fr;justify-items:center}
+    .scale-grid{grid-template-columns:repeat(4,1fr)}
+    .learn-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="topnav-in">
+    <b>306-32-06 · AI for Business</b>
+    <a href="#outcomes">ผลลัพธ์การเรียนรู้</a>
+    <a href="#journey">แผนการสอน 17 สัปดาห์</a>
+    <a href="#grading">การประเมินผล</a>
+    <a href="#project">โครงงานกลุ่ม</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="eyebrow">มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ · คณะบริหารธุรกิจและเทคโนโลยีสารสนเทศ</p>
+    <h1>ปัญญาประดิษฐ์เพื่องานธุรกิจ<br>Artificial Intelligence for Business</h1>
+    <p class="sub">รหัสวิชา 306-32-06 · ภาคการศึกษาที่ 1/2569 · สาขาวิชาระบบสารสนเทศและนวัตกรรมดิจิทัล ศูนย์สุพรรณบุรี — หน้านี้สรุปแผนกำหนดการสอนจากมคอ.3 ให้อ่านง่าย เพื่อให้นักศึกษาเห็นภาพรวมการเรียนทั้งเทอมในที่เดียว</p>
+    <div class="hero-facts">
+      <div class="fact"><b>3(2-2-5)</b><span>หน่วยกิต (บรรยาย-ปฏิบัติ-ศึกษาด้วยตนเอง)</span></div>
+      <div class="fact"><b>17 สัปดาห์</b><span>รวมสอบกลางภาคและปลายภาค</span></div>
+      <div class="fact"><b>ISD36741N / ISD36821N</b><span>สองกลุ่มเรียน</span></div>
+    </div>
+    <div class="week-badge" id="weekBadge"></div>
+  </div>
+
+  <section id="outcomes">
+    <div class="sec-head">
+      <p class="sec-eyebrow">หมวดที่ 2.2</p>
+      <h2 class="sec-title">ผลลัพธ์การเรียนรู้ของรายวิชา (CLO)</h2>
+      <p class="sec-desc">เรียนจบวิชานี้แล้ว นักศึกษาจะทำอะไรได้บ้าง — เรียงตามระดับความเข้าใจจากอธิบายได้ ไปจนถึงวิเคราะห์เปรียบเทียบได้</p>
+    </div>
+    <div class="clo-grid" id="cloGrid"></div>
+  </section>
+
+  <section id="journey">
+    <div class="sec-head">
+      <p class="sec-eyebrow">หมวดที่ 2.3</p>
+      <h2 class="sec-title">เส้นทางการเรียน 17 สัปดาห์</h2>
+      <p class="sec-desc">แตะสัปดาห์ที่ต้องการ เพื่อดูหัวข้อ ผลลัพธ์การเรียนรู้ กิจกรรม และวิธีประเมินผลของสัปดาห์นั้น</p>
+    </div>
+    <div class="rail-scroll"><div class="rail" id="rail"></div></div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <section id="grading">
+    <div class="sec-head">
+      <p class="sec-eyebrow">หมวดที่ 3.1</p>
+      <h2 class="sec-title">สัดส่วนคะแนน</h2>
+      <p class="sec-desc">แตะแต่ละหมวดเพื่อดูรายละเอียดว่าประเมินจากอะไรบ้าง และประเมินช่วงสัปดาห์ไหน</p>
+    </div>
+    <div class="grading-wrap">
+      <div class="donut" id="donut"><div class="donut-hole"><b>100%</b><span>คะแนนเต็ม</span></div></div>
+      <div class="grade-list" id="gradeList"></div>
+    </div>
+  </section>
+
+  <section id="scale">
+    <div class="sec-head">
+      <p class="sec-eyebrow">หมวดที่ 3.5</p>
+      <h2 class="sec-title">เกณฑ์การให้ระดับคะแนน</h2>
+      <p class="sec-desc">เกณฑ์การตัดเกรดอิงเกณฑ์ตามคะแนนรวมสะสมตลอดภาคการศึกษา</p>
+    </div>
+    <div class="scale-grid" id="scaleGrid"></div>
+  </section>
+
+  <section id="project">
+    <div class="sec-head">
+      <p class="sec-eyebrow">โครงงานกลุ่ม</p>
+      <h2 class="sec-title">การเลือกหัวข้อโครงงานกลุ่ม</h2>
+      <p class="sec-desc">โครงงานกลุ่ม (Lab + Project) คิดเป็น 20% ของคะแนนรวม เริ่มจับกลุ่มเลือกหัวข้อโจทย์จริงตั้งแต่วันแรก และพัฒนาต่อเนื่องตลอดทั้งภาคการศึกษา</p>
+    </div>
+    <div class="note-card">
+      <b>เลือกหัวข้อได้ที่ไหน:</b> อาจารย์ผู้สอนจะแจ้งลิงก์ "กระดานเลือกหัวข้อโครงงาน" ในชั้นเรียนตั้งแต่วันแรกที่เรียน — เป็นหน้าเว็บกลางที่ทั้งสองกลุ่มเรียนใช้จองหัวข้อร่วมกันแบบเรียลไทม์ พร้อมรายละเอียดชุดข้อมูลและขั้นตอนที่ต้องทำของแต่ละหัวข้อ เพื่อใช้ในการทำใบงานกลุ่มตลอดทั้งเทอม<br><br>
+      <b>กติกาเวลาและการเปลี่ยนหัวข้อ:</b> เลือกหัวข้อได้อย่างอิสระภายใน 7 วันแรกหลังเปิดระบบ หลังจากนั้นหากจำเป็นต้องเปลี่ยนหัวข้อภายใน 3 วันถัดไป จะต้อง<b>แจ้งอาจารย์ผู้สอนเป็นผู้ดำเนินการเปลี่ยนให้เท่านั้น</b> นักศึกษาไม่สามารถแก้ไขหรือยกเลิกการจองด้วยตนเองได้หลังผ่านสัปดาห์แรก
+    </div>
+  </section>
+
+  <footer>
+    <div class="row">
+      <div><b>ผู้รับผิดชอบรายวิชา:</b> อ.ดร.ชนิดา แก้วเพชร (ISD36741N) · <b>อาจารย์ผู้สอน:</b> ผศ.ดร.สัตถาภูมิ ไทยพานิช (ISD36821N)</div>
+      <div>หากมีข้อสงสัยเรื่องผลการประเมิน ยื่นอุทธรณ์ได้ที่สำนักงานคณะบริหารธุรกิจและเทคโนโลยีสารสนเทศ</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+const SEMESTER_START = new Date('2026-07-06T00:00:00+07:00'); // สัปดาห์ที่ 1 เริ่มวันนี้
+
+const CLOS = [
+  {n:1, text:"อธิบายแนวคิด หลักการ ประเภท และประโยชน์ของปัญญาประดิษฐ์และการเรียนรู้ของเครื่อง (Machine Learning) สำหรับงานธุรกิจได้", bloom:"Understand · ระดับ 2", plo:"PLO2 (K1)"},
+  {n:2, text:"ประยุกต์ใช้อัลกอริทึมการเรียนรู้ของเครื่องในการสร้างแบบจำลองจัดแบ่งคลาสเพื่อแก้ปัญหาให้ผู้สูงอายุไทยได้จริง", bloom:"Apply · ระดับ 3", plo:"PLO4 (S2)"},
+  {n:3, text:"ออกแบบ พัฒนา และทดสอบต้นแบบระบบ AI กับผู้ใช้จริง พร้อมวางแผนความยั่งยืนให้โครงงานใช้งานต่อได้หลังจบรายวิชา", bloom:"Create · ระดับ 6", plo:"PLO3 (S1)"},
+];
+
+const WEEKS_FULL = [
+  {w:1, topic:"แนะนำรายวิชา + จัดกลุ่ม + เลือกหัวข้อโครงงานทันที", llo:"อธิบายความหมาย ประเภท และประโยชน์ของ AI และ ML ต่อการแก้ปัญหาให้ผู้สูงอายุได้ และตั้งทีมพร้อมเลือกโจทย์โครงงานประจำกลุ่ม", clo:"CLO1",
+    activities:["แนะนำรายวิชาและเกณฑ์ประเมินผลแบบเน้นโครงงานกลุ่ม","บรรยาย AI, ML และกรณีศึกษา AI เพื่อผู้สูงอายุ","จัดกลุ่มและเปิดกระดานให้จับจองเลือกหัวข้อโครงงานทันทีในคาบเรียน (เลือกได้ภายใน 7 วันแรก)"],
+    assessment:["Workshop 1 (รายบุคคล): สำรวจกระดานหัวข้อและสมัครใช้งาน Kaggle ด้วยตนเอง","ใบงานที่ 1 (รายกลุ่ม): ใบกำหนดโจทย์โครงงานที่เลือกจากกระดาน + เปิด “สมุดบันทึกการทดลอง” ประจำกลุ่มตามหัวข้อโจทย์"], material:"https://canva.link/scjljpxbnzsw126"},
+  {w:2, topic:"ประเภทของ Machine Learning และเครื่องมือพัฒนา AI", llo:"จำแนกประเภทการเรียนรู้ของเครื่องและเลือกใช้ได้เหมาะสม", clo:"CLO1",
+    activities:["บรรยาย Supervised, Unsupervised และ Reinforcement Learning","สาธิต ML.NET Model Builder และ AutoML"],
+    assessment:["Workshop 2 (รายบุคคล): ติดตั้งเครื่องมือและทดสอบระบบด้วยชุดข้อมูลตัวอย่าง ส่งผลของตนเอง","ใบงานที่ 2 (รายกลุ่ม): โหลดชุดข้อมูลจริงของหัวข้อที่กลุ่มจองไว้ บันทึกลักษณะข้อมูลลงสมุดบันทึกการทดลองกลุ่ม"], material:"https://canva.link/d0j33jxbf37nki9"},
+  {w:3, topic:"การเรียนรู้แนวคิดและการเตรียมข้อมูล", llo:"เตรียมข้อมูลสำหรับการสร้างโมเดลได้อย่างถูกต้อง", clo:"CLO2",
+    activities:["บรรยาย Data Collection, Cleaning และ Preprocessing"],
+    assessment:["Workshop 3 (รายบุคคล): ฝึกทำความสะอาดข้อมูลตัวอย่างกลางด้วยตนเอง","ใบงานที่ 3 (รายกลุ่ม): เตรียมชุดข้อมูลจริงของโครงงานกลุ่มให้พร้อมสำหรับนำไปสร้างโมเดล"], material:"https://canva.link/h3m3580jjp1mm14"},
+  {w:4, topic:"การจำแนกประเภทข้อมูล (Classification)", llo:"สร้างโมเดล Classification เบื้องต้นได้", clo:"CLO2",
+    activities:["บรรยายหลักการ Classification","Quiz #1 (เนื้อหาสัปดาห์ 1–3) 2 ชั่วโมง"],
+    assessment:["Quiz #1","Workshop 4 (รายบุคคล): สร้างโมเดล Classification กับชุดข้อมูลตัวอย่าง","ใบงานที่ 4 (รายกลุ่ม): โมเดล Classification เวอร์ชันแรกของโครงงานกลุ่ม — บันทึก Accuracy ตั้งต้นลงสมุดบันทึกการทดลอง"], material:"https://canva.link/0kuxrnwgr980v8j"},
+  {w:5, topic:"ต้นไม้ตัดสินใจ (Decision Tree)", llo:"อธิบายและสร้างโมเดล Decision Tree ได้", clo:"CLO2",
+    activities:["บรรยายแนวคิด Decision Tree"],
+    assessment:["Workshop 5 (รายบุคคล): วิเคราะห์โครงสร้างต้นไม้ตัดสินใจด้วยตนเอง","ใบงานที่ 5 (รายกลุ่ม): ทดลองใช้อัลกอริทึม Decision Tree กับข้อมูลโครงงานกลุ่ม เทียบผลกับสัปดาห์ 4 ในสมุดบันทึก"], material:"https://canva.link/f6mwc6spc6i3zy7"},
+  {w:6, topic:"โครงข่ายประสาทเทียม (Neural Network)", llo:"อธิบายโครงสร้างและหลักการทำงานของ Neural Network ได้", clo:"CLO2",
+    activities:["บรรยาย Perceptron และ Multi-Layer Perceptron"],
+    assessment:["Workshop 6 (รายบุคคล): สร้างโมเดล Neural Network ด้วยตนเอง","ใบงานที่ 6 (รายกลุ่ม): ทดลองรันโมเดล Neural Network กับข้อมูลโครงงานกลุ่ม อัปเดตสมุดบันทึก"], material:"https://canva.link/sipzs0y4b4hdofp"},
+  {w:7, topic:"ซัพพอร์ตเวกเตอร์แมชชีน (Support Vector Machine: SVM)", llo:"ประยุกต์ใช้ SVM กับข้อมูลทางธุรกิจได้", clo:"CLO2",
+    activities:["บรรยายแนวคิด SVM"],
+    assessment:["Workshop 7 (รายบุคคล): วิเคราะห์การแบ่งเส้นขอบเขตการจำแนกด้วยตนเอง","ใบงานที่ 7 (รายกลุ่ม): ทดลองรันโมเดล SVM กับข้อมูลโครงงานกลุ่ม อัปเดตสมุดบันทึก"], material:"https://canva.link/5c806h0202a8fmv"},
+  {w:8, topic:"การเรียนรู้แบบเบย์ (Bayesian Learning)", llo:"ประยุกต์ใช้ Naïve Bayes ในการจำแนกข้อมูลได้", clo:"CLO2",
+    activities:["บรรยาย Naïve Bayes","Quiz #2 (สัปดาห์ 4–7) 2 ชั่วโมง"],
+    assessment:["Quiz #2","Workshop 8 (รายบุคคล): Text Classification ด้วย Naïve Bayes ด้วยตนเอง","ใบงานที่ 8 (รายกลุ่ม): ทดลองรันโมเดล Naïve Bayes กับข้อมูลโครงงานกลุ่ม — ครบ 5 อัลกอริทึมแรกในสมุดบันทึก"], material:"https://canva.link/lrlwyx2px36cg46"},
+  {w:9, topic:"สอบกลางภาค (Midterm Examination)", exam:true, examNote:"ประเมินเนื้อหาบทเรียนสัปดาห์ที่ 1–8 · น้ำหนักคะแนน 20%"},
+  {w:10, topic:"อัลกอริทึมเชิงพันธุกรรม (Genetic Algorithm)", llo:"อธิบายหลักการและการประยุกต์ใช้ GA ได้", clo:"CLO2",
+    activities:["บรรยาย Genetic Algorithm"],
+    assessment:["Workshop 9 (รายบุคคล): ฝึกปรับพารามิเตอร์โมเดลตัวอย่างด้วยตนเอง","ใบงานที่ 9 (รายกลุ่ม): เลือกโมเดลที่ให้ผลดีที่สุดจากสมุดบันทึกโครงงาน แล้วลองปรับพารามิเตอร์ให้มีประสิทธิภาพดีขึ้น"], material:"https://canva.link/emvni7hidu5fmxf"},
+  {w:11, topic:"การเรียนรู้เชิงลึก (Deep Learning)", llo:"อธิบายแนวคิด Deep Learning และ Image Classification ได้", clo:"CLO2",
+    activities:["บรรยาย Deep Learning, CNN"],
+    assessment:["Workshop 10 (รายบุคคล): Image Classification ด้วย Model Builder ด้วยตนเอง","ใบงานที่ 10 (รายกลุ่ม): ทดลองใช้ Deep Learning กับข้อมูลโครงงาน (หากเหมาะสมกับหัวข้อโจทย์) หรือพัฒนาประสิทธิภาพโมเดลเดิมต่อ"], material:"https://canva.link/5mbg8tmbcuxd0ks"},
+  {w:12, topic:"การประเมินและเปรียบเทียบประสิทธิภาพโมเดล", llo:"วิเคราะห์และเลือกโมเดลที่เหมาะสมได้", clo:"CLO2, CLO3",
+    activities:["บรรยาย Accuracy, Precision, Recall, F1-Score","Quiz #3 (สัปดาห์ 10–11) 2 ชั่วโมง"],
+    assessment:["Quiz #3","Workshop 11 (รายบุคคล): คำนวณและอ่านค่าตัวชี้วัดประสิทธิภาพโมเดลด้วยตนเอง","ใบงานที่ 11 (รายกลุ่ม): สรุปสมุดบันทึกการทดลองโครงงานทั้งหมด เลือกและระบุ “โมเดลตัวจริง” ที่ดีที่สุดของกลุ่มพร้อมเหตุผลเชิงสถิติ"], material:"https://canva.link/6mb5opsfu42p407"},
+  {w:13, topic:"สร้างต้นแบบใช้งานจริง (Model Deployment)", llo:"นำโมเดล AI ไปสร้างเป็นต้นแบบที่ใช้งานได้จริง", clo:"CLO3",
+    activities:["บรรยายการ Deploy โมเดลและการใช้งานจริงในทางธุรกิจ"],
+    assessment:["Workshop 12 (รายบุคคล): ฝึก Deploy โมเดลตัวอย่างเป็นระบบทำนายผลอย่างง่ายด้วยตนเอง","ใบงานที่ 12 (รายกลุ่ม): นำโมเดลที่เลือกไว้ในสัปดาห์ 12 มาสร้างเป็นระบบต้นแบบที่ใช้งานได้จริง เช่น เว็บแอปพลิเคชันหรือหน้าจอง่ายๆ"], material:"https://canva.link/fe8bktjhmh42w2d", isProjectStart:false},
+  {w:14, topic:"การทดสอบการใช้งาน (Usability Testing) สำหรับระบบ AI และผลิตภัณฑ์ดิจิทัล สำหรับสังคมผู้สูงอายุไทย", llo:"ทดสอบต้นแบบกับผู้ใช้จริงและสรุปข้อเสนอแนะเพื่อปรับปรุง", clo:"CLO3",
+    activities:["บรรยายหลักการทดสอบการใช้งาน (Usability Testing) กับกลุ่มผู้สูงอายุหรือผู้ดูแล"],
+    assessment:["Workshop 13 (รายบุคคล): ฝึกประเมิน Usability ด้วย Heuristic Checklist กับต้นแบบระบบตัวอย่าง","ใบงานที่ 13 (รายกลุ่ม): นำระบบต้นแบบของโครงงานไปทดสอบกับผู้ใช้จริงอย่างน้อย 1 คน (ผู้สูงอายุ/ผู้ดูแล) พร้อมทำรายงานสรุปผลการทดสอบ"], material:"https://chanida1728.my.canva.site/ccmefgygqrv6fhjh"},
+  {w:15, topic:"การจัดทำคู่มือการใช้งานและการวางแผนความยั่งยืนของโครงงาน", llo:"ปรับปรุงต้นแบบตามผลทดสอบ และวางแผนให้โครงงานใช้งานต่อได้หลังจบวิชา", clo:"CLO3",
+    activities:["บรรยายแนวทางการเขียนคู่มือการใช้งานและแผนความยั่งยืนของโครงงาน"],
+    assessment:["Workshop 14 (รายบุคคล): ฝึกเขียนคู่มือการใช้งาน (User Guide) ของฟีเจอร์ระบบตัวอย่างด้วยตนเอง","ใบงานที่ 14 (รายกลุ่ม): ปรับปรุงระบบต้นแบบตาม Feedback ที่ได้รับ + จัดทำแผนความยั่งยืนส่งท้าย (แนวทางการใช้งานต่อและผู้รับช่วงดูแลหลังจบรายวิชา)"], material:"https://chanida1728.my.canva.site/ccmhrz41trtr75gz"},
+  {w:16, topic:"นำเสนอผลงาน (Demo Day)", llo:"สาธิตต้นแบบและสื่อสารผลลัพธ์โครงงานได้อย่างมีประสิทธิภาพ", clo:"CLO3",
+    activities:["Quiz #4 (เนื้อหาสัปดาห์ 12–15) 1 ชั่วโมง","Demo Day: สาธิตตัวระบบต้นแบบสด + แสดงผลการทดสอบกับผู้ใช้จริง + เสนอแผนความยั่งยืนต่อคณาจารย์","รับข้อเสนอแนะรอบสุดท้าย"],
+    assessment:["Quiz #4","การนำเสนอและประเมินผล Demo Day (ตามเกณฑ์ Rubric โครงงานกลุ่ม)"]},
+  {w:17, topic:"สอบปลายภาค (Final Examination)", exam:true, examNote:"ประเมินเนื้อหาบทเรียนสัปดาห์ที่ 10–16 · น้ำหนักคะแนน 20%"},
+];
+
+const GRADING = [
+  {label:"Quiz ย่อย (4 ครั้ง)", pct:20, color:"var(--teal)", weeks:"สัปดาห์ 4, 8, 12, 16", detail:"ครั้งที่ 1 เนื้อหา ML และการจำแนกข้อมูล · ครั้งที่ 2 อัลกอริทึม ML · ครั้งที่ 3 การประเมินและเปรียบเทียบโมเดล · ครั้งที่ 4 การนำไปใช้งานในธุรกิจ"},
+  {label:"สอบกลางภาค", pct:20, color:"var(--coral)", weeks:"สัปดาห์ 9", detail:"ประเมินเนื้อหาบทเรียนสัปดาห์ที่ 1–8"},
+  {label:"สอบปลายภาค", pct:20, color:"var(--violet)", weeks:"สัปดาห์ 17", detail:"ประเมินเนื้อหาบทเรียนสัปดาห์ที่ 10–16"},
+  {label:"Workshop (รายบุคคล)", pct:10, color:"var(--amber)", weeks:"สัปดาห์ 1–8, 10–15", detail:"ฝึกปฏิบัติรายบุคคลด้วย ML.NET Model Builder (AutoML) บน Visual Studio เพื่อพัฒนาทักษะและความเข้าใจพื้นฐาน"},
+  {label:"Lab + โครงงานกลุ่ม (Group Project)", pct:20, color:"var(--teal-deep)", weeks:"ตลอดภาคการศึกษา (เน้นหนัก สัปดาห์ 12–16)", detail:"การจับกลุ่มเลือกโจทย์จากกระดาน พัฒนาและเปรียบเทียบโมเดลจากข้อมูลจริง บันทึกสมุดทดลองกลุ่ม สร้างระบบต้นแบบ และนำเสนอ Demo Day"},
+  {label:"จิตพิสัย", pct:10, color:"var(--ink-soft)", weeks:"ตลอดภาคการศึกษา", detail:"ประเมินจาก: การตรงต่อเวลา (6 คะแนน) + การแต่งกายเรียบร้อยตามระเบียบ (2 คะแนน) + ความรับผิดชอบต่อตนเองและกลุ่มงาน (2 คะแนน)"},
+];
+
+const SCALE = [
+  {g:"A", r:"80 ขึ้นไป"}, {g:"B+", r:"75–79"}, {g:"B", r:"70–74"}, {g:"C+", r:"65–69"},
+  {g:"C", r:"60–64"}, {g:"D+", r:"55–59"}, {g:"D", r:"50–54"}, {g:"F", r:"0–49"},
+];
+
+function getCurrentWeek(){
+  const now = new Date();
+  const diffDays = Math.floor((now - SEMESTER_START) / (1000*60*60*24));
+  if(diffDays < 0) return {status:'before', week:0};
+  const wk = Math.floor(diffDays/7) + 1;
+  if(wk > 17) return {status:'after', week:17};
+  return {status:'during', week:wk};
+}
+
+function renderHeroBadge(){
+  const cur = getCurrentWeek();
+  const el = document.getElementById('weekBadge');
+  if(cur.status === 'before'){
+    el.innerHTML = `<span class="dot">🗓️</span> เปิดเทอม ${SEMESTER_START.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})} — แผนการสอนทั้ง 17 สัปดาห์อยู่ด้านล่างนี้`;
+  } else if(cur.status === 'after'){
+    el.innerHTML = `<span class="dot">✓</span> ภาคการศึกษานี้ครบ 17 สัปดาห์แล้ว`;
+  } else {
+    el.innerHTML = `<span class="dot">${cur.week}</span> ตอนนี้อยู่ในสัปดาห์ที่ ${cur.week} ของภาคการศึกษา`;
+  }
+  return cur.status === 'during' ? cur.week : null;
+}
+
+let selectedWeek = 1;
+
+function renderCLOs(){
+  document.getElementById('cloGrid').innerHTML = CLOS.map(c => `
+    <div class="clo-card">
+      <div class="clo-num">CLO ${c.n}</div>
+      <p class="clo-text">${c.text}</p>
+      <div class="clo-meta">
+        <span class="tag">${c.bloom}</span>
+        <span class="tag plo">${c.plo}</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderRail(highlightWeek){
+  document.getElementById('rail').innerHTML = WEEKS_FULL.map(w => `
+    <button class="stop ${w.exam?'exam':''} ${w.w===selectedWeek?'on':''} ${w.w===highlightWeek?'today':''}" onclick="selectWeek(${w.w})">
+      <span class="circ">${w.exam ? '⬤' : w.w}</span>
+      <span class="lbl">${w.w===highlightWeek?'สัปดาห์นี้':(w.exam?'สอบ':'สัปดาห์ '+w.w)}</span>
+    </button>`).join('');
+}
+
+function selectWeek(w){
+  selectedWeek = w;
+  renderRail(currentHighlight);
+  renderDetail();
+  document.getElementById('detail').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function renderDetail(){
+  const w = WEEKS_FULL.find(x => x.w === selectedWeek);
+  const el = document.getElementById('detail');
+  if(w.exam){
+    el.innerHTML = `
+      <div class="detail-head">
+        <div><p class="detail-week">สัปดาห์ที่ ${w.w}</p><h3 class="detail-title">${w.topic}</h3></div>
+      </div>
+      <div class="exam-note">${w.examNote}</div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="detail-head">
+      <div><p class="detail-week">สัปดาห์ที่ ${w.w}</p><h3 class="detail-title">${w.topic}</h3></div>
+      <span class="detail-clo">${w.clo}</span>
+    </div>
+    <p class="detail-llo">🎯 ${w.llo}</p>
+    <div class="detail-cols">
+      <div class="detail-block">
+        <h4>กิจกรรมการเรียนรู้</h4>
+        <ul>${w.activities.map(a=>`<li>${a}</li>`).join('')}</ul>
+      </div>
+      <div class="detail-block">
+        <h4>การประเมินผลสัปดาห์นี้</h4>
+        <ul>${w.assessment.map(a=>`<li>${a}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="detail-foot">
+      ${w.material ? `<a class="material-link" href="${w.material}" target="_blank" rel="noopener">📄 เอกสารประกอบการสอน สัปดาห์ ${w.w} →</a>` : ''}
+    </div>
+    ${w.isProjectStart ? `<div class="project-callout"><b>เริ่มโครงงาน:</b> จับกลุ่มเลือกโจทย์จากกระดานทันทีในสัปดาห์นี้ ดูรายละเอียดได้ที่ส่วน \"โครงงานกลุ่ม\" ด้านล่างของหน้านี้</div>` : ''}
+  `;
+}
+
+function renderGrading(){
+  let acc = 0;
+  const stops = GRADING.map(g => {
+    const start = acc; acc += g.pct;
+    return `${g.color} ${start}% ${acc}%`;
+  }).join(', ');
+  document.getElementById('donut').style.background = `conic-gradient(${stops})`;
+
+  document.getElementById('gradeList').innerHTML = GRADING.map((g,i) => `
+    <div class="grade-row" onclick="toggleGrade(${i})" id="grow-${i}">
+      <span class="swatch" style="background:${g.color}"></span>
+      <span class="glabel">${g.label}</span>
+      <span class="gpct">${g.pct}%</span>
+    </div>
+    <div class="grade-detail" id="gdet-${i}">${g.detail} · <b>${g.weeks}</b></div>
+  `).join('');
+}
+function toggleGrade(i){
+  document.getElementById(`grow-${i}`).classList.toggle('open');
+}
+
+function renderScale(){
+  document.getElementById('scaleGrid').innerHTML = SCALE.map(s => `
+    <div class="scale-cell ${s.g==='A'?'a':''}"><div class="g">${s.g}</div><div class="r">${s.r}</div></div>
+  `).join('');
+}
+
+let currentHighlight = null;
+currentHighlight = renderHeroBadge();
+if(currentHighlight) selectedWeek = currentHighlight;
+renderCLOs();
+renderRail(currentHighlight);
+renderDetail();
+renderGrading();
+renderScale();
+</script>
+</body>
+</html>
